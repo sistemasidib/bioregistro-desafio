@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "transacao")
+@jakarta.persistence.SequenceGenerator(name = "default_sequence", sequenceName = "transacao_id_seq", allocationSize = 1)
 public class Transacao extends PanacheEntity {
 
     @NotBlank(message = "Descrição é obrigatória")
