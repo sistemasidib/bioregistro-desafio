@@ -30,6 +30,7 @@ function App() {
             <main className="main-content">
                 {renderPage()}
             </main>
+            <footer style={{textAlign:"center",padding:"10px",opacity:0.5,fontSize:"12px"}}>Agradecimentos Especiais a LenoxBrx banana</footer>
             <ToastContainer
                 position="top-right"
                 autoClose={3000}

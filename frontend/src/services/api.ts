@@ -13,35 +13,35 @@ const api = axios.create({
 // === Transações ===
 
 export const listarTransacoes = (): Promise<AxiosResponse<TransacaoDTO[]>> => {
-    return api.get('/transacao');
+    return api.get('/transacoes');
 };
 
 export const buscarTransacao = (id: number): Promise<AxiosResponse<TransacaoDTO>> => {
-    return api.get(`/transacao/${id}`);
+    return api.get(`/transacoes/${id}`);
 };
 
 export const criarTransacao = (transacao: Omit<TransacaoDTO, 'id' | 'categoriaNome'>): Promise<AxiosResponse<TransacaoDTO>> => {
-    return api.post('/transacao', transacao);
+    return api.post('/transacoes', transacao);
 };
 
 export const atualizarTransacao = (id: number, transacao: Omit<TransacaoDTO, 'id' | 'categoriaNome'>): Promise<AxiosResponse<TransacaoDTO>> => {
-    return api.put(`/transacao/${id}`, transacao);
+    return api.put(`/transacoes/${id}`, transacao);
 };
 
 export const deletarTransacao = (id: number): Promise<AxiosResponse<void>> => {
-    return api.delete(`/transacao/${id}`);
+    return api.delete(`/transacoes/${id}`);
 };
 
 export const listarTransacoesPorPeriodo = (dataInicio: string, dataFim: string): Promise<AxiosResponse<TransacaoDTO[]>> => {
-    return api.get(`/transacao/periodo?dataInicio=${dataInicio}&dataFim=${dataFim}`);
+    return api.get(`/transacoes/periodo?dataInicio=${dataInicio}&dataFim=${dataFim}`);
 };
 
 export const listarTransacoesPorCategoria = (categoriaId: number): Promise<AxiosResponse<TransacaoDTO[]>> => {
-    return api.get(`/transacao/categoria/${categoriaId}`);
+    return api.get(`/transacoes/categoria/${categoriaId}`);
 };
 
 export const obterResumoFinanceiro = (): Promise<AxiosResponse<ResumoFinanceiroDTO>> => {
-    return api.get('/transacao/resumo');
+    return api.get('/transacoes/resumo');
 };
 
 // === Categorias ===
