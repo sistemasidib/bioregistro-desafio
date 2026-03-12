@@ -10,7 +10,7 @@ public class TransacaoDTO {
     public Long id;
 
     @NotBlank(message = "Descrição é obrigatória")
-    @Size(min = 3, max = 255)
+    @Size(min = 3, max = 255, message = "Descrição deve ter entre 3 e 255 caracteres")
     public String descricao;
 
     @NotNull(message = "Valor é obrigatório")
