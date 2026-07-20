@@ -23,7 +23,7 @@ docker compose up -d --build
 
 ### 1. Frontend chamava a rota incorreta de transações
 
-O backend disponibiliza as rotas de transações em:
+Ao rodar o projeto, notei o erro ao buscar as transações na api. Percebi que o backend disponibiliza as rotas de transações em:
 
 ```text
 /api/transacoes
@@ -55,7 +55,21 @@ api.delete(`${ROUTES.transacoes}/${id}`);
 api.get(`${ROUTES.transacoes}/resumo`);
 ```
 
-### 2. ...
+### 2. Endpoint de resumo financeiro retornava o contrário
+
+Agora, conseguindo visualizar os dados, notei valores discrepantes na tela de dashboard. Ao analisar, a rota que trazia os dados, cheguei no método `calcularResumo`, no backend.
+
+Nele, quando a transação era do tipo `RECEITA`, o valor estava sendo somado em `totalDespesas`, e quando era `DESPESA`, estava sendo somado em `totalReceitas`.
+
+Ajustei a regra para ir somando cada valor no campo correto:
+
+```java
+if (t.tipo == TipoTransacao.RECEITA) {
+    totalReceitas = totalReceitas.add(t.valor);
+} else {
+    totalDespesas = totalDespesas.add(t.valor);
+}
+```
 
 ### 3. ...
 
