@@ -79,10 +79,19 @@ FROM transacao t
 WHERE t.tipo = 'RECEITA';
 ```
 
-### 3. ...
+### 3. Tabela de últimas transações inconsistente
+
+Ainda no dashboard, percebi que há despesas marcadas em março de 2024, porém em 'Últimas Transações' eram exibidas apenas algumas de janeiro.
+
+O problema era que a API retornava os dados na ordem de cadastro e o frontend simplesmente mostrava as 5 primeiras.
+
+Para corrigir, criei uma função simples, em utils, que ordena as transações pela data mais recente e usa o `id` como desempate quando duas transações têm a mesma data, e chamei a função ao listas as transações, garantindo que de fato as útlimas sejam listadas.
+
 
 ## Decisões Técnicas
 
-- Mantive o backend como fonte do contrato das rotas REST.
-- Adicionei constantes para facilitar alterações futuras.
-- Evitei mudancas estruturais grandes antes de corrigir os bugs principais, para evitar complexidade desnecessaria no projetp.
+- Mantive o backend como fonte principal do contrato da API.
+- Centralizei as rotas base no `api.ts` usando a constante `ROUTES`. Isso deixa as chamadas mais fáceis de manter.
+- Corrigi o cálculo do resumo financeiro no backend, porque a regra de saldo pertence à camada de serviço e não ao frontend. Assim, qualquer tela ou cliente que consuma a API recebe os valores corretos.
+- Para a lista de últimas transações, criei uma função em `utils`, separando a regra de ordenação do JSX do dashboard. Isso deixa a tela mais simples e mantém a organização.
+- Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.

@@ -3,6 +3,7 @@ import { FiArrowUpCircle, FiArrowDownCircle, FiActivity } from 'react-icons/fi'
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts'
 import { obterResumoFinanceiro, listarTransacoes } from '../services/api'
 import { ResumoFinanceiroDTO, TransacaoDTO } from '../types'
+import { obterUltimasTransacoes } from '../utils/transacoes'
 
 const COLORS: string[] = ['#00b894', '#ff6b6b', '#6c5ce7', '#fdcb6e', '#00cec9', '#e17055']
 
@@ -188,7 +189,7 @@ function Dashboard() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {transacoes.slice(0, 5).map((t) => (
+                                {obterUltimasTransacoes(transacoes).map((t) => (
                                     <tr key={t.id}>
                                         <td>{t.descricao}</td>
                                         <td>{formatarMoeda(t.valor)}</td>
