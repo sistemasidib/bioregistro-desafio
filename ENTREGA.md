@@ -57,7 +57,7 @@ api.get(`${ROUTES.transacoes}/resumo`);
 
 ### 2. Endpoint de resumo financeiro retornava o contrário
 
-Agora, conseguindo visualizar os dados, notei valores discrepantes na tela de dashboard. Ao analisar, a rota que trazia os dados, cheguei no método `calcularResumo`, no backend.
+Agora, conseguindo visualizar os dados de transações, notei valores discrepantes na tela de dashboard. Ao analisar, a rota que trazia os dados, cheguei no método `calcularResumo`, no backend.
 
 Nele, quando a transação era do tipo `RECEITA`, o valor estava sendo somado em `totalDespesas`, e quando era `DESPESA`, estava sendo somado em `totalReceitas`.
 
@@ -69,6 +69,14 @@ if (t.tipo == TipoTransacao.RECEITA) {
 } else {
     totalDespesas = totalDespesas.add(t.valor);
 }
+```
+
+Validei no banco com o SQL
+
+```sql
+SELECT sum(valor)
+FROM transacao t
+WHERE t.tipo = 'RECEITA';
 ```
 
 ### 3. ...
