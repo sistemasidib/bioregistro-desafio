@@ -16,3 +16,8 @@ export const obterUltimasTransacoes = <T extends TransacaoOrdenavel>(transacoes:
         })
         .slice(0, 5);
 };
+
+export const formatarData = (data: string): string => {
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano}`;
+};

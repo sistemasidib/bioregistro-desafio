@@ -9,6 +9,7 @@ import {
     listarCategorias
 } from '../services/api'
 import { TransacaoDTO, CategoriaDTO, TransacaoFormData, TipoTransacao } from '../types'
+import { formatarData } from '../utils/transacoes'
 
 const FORM_INITIAL_STATE: TransacaoFormData = {
     descricao: '',
@@ -219,7 +220,7 @@ function TransacaoList() {
                                             {t.tipo}
                                         </span>
                                     </td>
-                                    <td>{new Date(t.data).toLocaleDateString('pt-BR')}</td>
+                                    <td>{formatarData(t.data)}</td>
                                     <td>
                                         <span className="badge badge-categoria">
                                             {t.categoriaNome || 'Sem categoria'}

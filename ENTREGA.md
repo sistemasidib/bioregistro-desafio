@@ -85,8 +85,19 @@ Ainda no dashboard, percebi que há despesas marcadas em março de 2024, porém 
 
 O problema era que a API retornava os dados na ordem de cadastro e o frontend simplesmente mostrava as 5 primeiras.
 
-Para corrigir, criei uma função simples, em utils, que ordena as transações pela data mais recente e usa o `id` como desempate quando duas transações têm a mesma data, e chamei a função ao listas as transações, garantindo que de fato as útlimas sejam listadas.
+Para corrigir, criei uma função simples, em utils, que ordena as transações pela data mais recente e usa o `id` como desempate quando duas transações têm a mesma data. Depois usei essa função no dashboard, garantindo que de fato as últimas sejam listadas.
 
+### 4. Datas exibidas com um dia a menos
+
+Ao mostrar as datas na tela, o frontend usava `new Date(data).toLocaleDateString('pt-BR')`. Como a data vinha no formato `YYYY-MM-DD`, o JavaScript interpretava em UTC e acabava exibindo um dia antes no fuso local.
+
+Corrigi criando uma função simples, no mesmo arquivo utils, para formatar a data manualmente, sem conversão de fuso horário.
+
+### 5. Endpoint de filtro por período consultando errado
+
+Debugando o mesmo problema, percebi que a API tem um endpoint de filtro por período. Nele, os parâmetros `dataInicio` e `dataFim` estavam invertidos na query.
+
+Corrigi a ordem dos parâmetros para buscar corretamente transações entre a data inicial e a data final.
 
 ## Decisões Técnicas
 

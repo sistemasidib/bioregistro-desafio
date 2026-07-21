@@ -3,7 +3,7 @@ import { FiArrowUpCircle, FiArrowDownCircle, FiActivity } from 'react-icons/fi'
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts'
 import { obterResumoFinanceiro, listarTransacoes } from '../services/api'
 import { ResumoFinanceiroDTO, TransacaoDTO } from '../types'
-import { obterUltimasTransacoes } from '../utils/transacoes'
+import { formatarData, obterUltimasTransacoes } from '../utils/transacoes'
 
 const COLORS: string[] = ['#00b894', '#ff6b6b', '#6c5ce7', '#fdcb6e', '#00cec9', '#e17055']
 
@@ -198,7 +198,7 @@ function Dashboard() {
                                                 {t.tipo}
                                             </span>
                                         </td>
-                                        <td>{new Date(t.data).toLocaleDateString('pt-BR')}</td>
+                                        <td>{formatarData(t.data)}</td>
                                         <td>
                                             <span className="badge badge-categoria">
                                                 {t.categoriaNome || 'Sem categoria'}
