@@ -99,10 +99,24 @@ Debugando o mesmo problema, percebi que a API tem um endpoint de filtro por per�
 
 Corrigi a ordem dos parâmetros para buscar corretamente transações entre a data inicial e a data final.
 
+### 6. Cadastro de transação retornava erro 500
+
+Ao cadastrar uma transação, a API retornava erro 500. Nos logs do backend, encontrei o erro dizendo que a sequence `transacao_seq` não existia.
+
+O banco cria os IDs com `BIGSERIAL`, mas as entidades estavam usando o padrão do Panache, que esperava uma sequence própria. Corrigi as entidades `Transacao` e `Categoria` para usarem `GenerationType.IDENTITY`, alinhando o Java com o script do banco.
+
+### 7. Exclusão de transação retornava erro 500
+
+Durante a validação do cadastro, percebi que a exclusão também retornava erro 500.
+
+O método de deletar não estava transacional. Adicionei `@Transactional` para permitir a remoção corretamente pelo Hibernate.
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
 - Centralizei as rotas base no `api.ts` usando a constante `ROUTES`. Isso deixa as chamadas mais fáceis de manter.
 - Corrigi o cálculo do resumo financeiro no backend, porque a regra de saldo pertence à camada de serviço e não ao frontend. Assim, qualquer tela ou cliente que consuma a API recebe os valores corretos.
 - Para a lista de últimas transações, criei uma função em `utils`, separando a regra de ordenação do JSX do dashboard. Isso deixa a tela mais simples e mantém a organização.
+- Mantive o padrão do banco já existente para os IDs (`BIGSERIAL`) e ajustei o mapeamento das entidades para usar `GenerationType.IDENTITY`.
+- Mantive o tratamento global de erros, mas passei a registrar erros internos no log e a respeitar status HTTP já gerados pela própria aplicação, para facilitar.
 - Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.
