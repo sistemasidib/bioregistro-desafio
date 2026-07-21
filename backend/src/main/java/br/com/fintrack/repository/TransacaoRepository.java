@@ -11,11 +11,15 @@ import java.util.List;
 public class TransacaoRepository implements PanacheRepository<Transacao> {
 
     public List<Transacao> findByPeriodo(LocalDate dataInicio, LocalDate dataFim) {
-        return list("data >= ?1 AND data <= ?2", dataFim, dataInicio);
+        return list("data >= ?1 AND data <= ?2", dataInicio, dataFim);
     }
 
     public List<Transacao> findByCategoria(Long categoriaId) {
         return list("categoria.id", categoriaId);
+    }
+
+    public long countByCategoria(Long categoriaId) {
+        return count("categoria.id", categoriaId);
     }
 
     public List<Transacao> findByTipo(TipoTransacao tipo) {

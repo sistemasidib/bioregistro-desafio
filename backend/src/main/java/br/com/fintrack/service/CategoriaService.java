@@ -3,6 +3,7 @@ package br.com.fintrack.service;
 import br.com.fintrack.dto.CategoriaDTO;
 import br.com.fintrack.model.Categoria;
 import br.com.fintrack.repository.CategoriaRepository;
+import br.com.fintrack.repository.TransacaoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -15,6 +16,9 @@ public class CategoriaService {
 
     @Inject
     CategoriaRepository categoriaRepository;
+
+    @Inject
+    TransacaoRepository transacaoRepository;
 
     public List<CategoriaDTO> listarTodas() {
         return categoriaRepository.listAll()
@@ -65,6 +69,11 @@ public class CategoriaService {
         if (categoria == null) {
             throw new NotFoundException("Categoria não encontrada com id: " + id);
         }
+
+        if (transacaoRepository.countByCategoria(id) > 0) {
+            throw new IllegalStateException("Não é possível excluir categoria com transações vinculadas");
+        }
+
         categoriaRepository.delete(categoria);
     }
 

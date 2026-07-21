@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { FiArrowUpCircle, FiArrowDownCircle, FiActivity } from 'react-icons/fi'
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts'
+import { toast } from 'react-toastify'
 import { obterResumoFinanceiro, listarTransacoes } from '../services/api'
 import { ResumoFinanceiroDTO, TransacaoDTO } from '../types'
+import { formatarData, obterUltimasTransacoes } from '../utils/transacoes'
 
 const COLORS: string[] = ['#00b894', '#ff6b6b', '#6c5ce7', '#fdcb6e', '#00cec9', '#e17055']
 
@@ -37,6 +39,7 @@ function Dashboard() {
             setTransacoes(transacoesRes.data)
         } catch (error) {
             console.error('Erro ao carregar dados do dashboard:', error)
+            toast.error('erro ao carregador dados do dashboard')
         } finally {
             setLoading(false)
         }
@@ -188,7 +191,7 @@ function Dashboard() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {transacoes.slice(0, 5).map((t) => (
+                                {obterUltimasTransacoes(transacoes).map((t) => (
                                     <tr key={t.id}>
                                         <td>{t.descricao}</td>
                                         <td>{formatarMoeda(t.valor)}</td>
@@ -197,7 +200,7 @@ function Dashboard() {
                                                 {t.tipo}
                                             </span>
                                         </td>
-                                        <td>{new Date(t.data).toLocaleDateString('pt-BR')}</td>
+                                        <td>{formatarData(t.data)}</td>
                                         <td>
                                             <span className="badge badge-categoria">
                                                 {t.categoriaNome || 'Sem categoria'}

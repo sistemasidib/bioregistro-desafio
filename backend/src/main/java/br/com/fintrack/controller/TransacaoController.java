@@ -25,6 +25,17 @@ public class TransacaoController {
     }
 
     @GET
+    @Path("/filtro")
+    public List<TransacaoDTO> listarComFiltros(
+            @QueryParam("dataInicio") String dataInicio,
+            @QueryParam("dataFim") String dataFim,
+            @QueryParam("categoriaId") Long categoriaId) {
+        LocalDate inicio = dataInicio != null && !dataInicio.isBlank() ? LocalDate.parse(dataInicio) : null;
+        LocalDate fim = dataFim != null && !dataFim.isBlank() ? LocalDate.parse(dataFim) : null;
+        return transacaoService.listarComFiltros(inicio, fim, categoriaId);
+    }
+
+    @GET
     @Path("/{id}")
     public TransacaoDTO buscarPorId(@PathParam("id") Long id) {
         return transacaoService.buscarPorId(id);

@@ -71,9 +71,10 @@ function CategoriaList() {
             await deletarCategoria(id)
             toast.success('Categoria excluída!')
             carregarCategorias()
-        } catch (error) {
+        } catch (error: unknown) {
             console.error('Erro ao deletar:', error)
-            toast.error('Erro ao excluir categoria. Verifique se não há transações vinculadas.')
+            const axiosError = error as { response?: { data?: { erro?: string } } }
+            toast.error(axiosError.response?.data?.erro || 'Não é possível excluir categoria com transações vinculadas')
         }
     }
 

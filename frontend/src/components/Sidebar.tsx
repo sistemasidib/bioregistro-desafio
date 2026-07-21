@@ -37,7 +37,7 @@ function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                         onClick={() => onNavigate(item.id)}
                     >
                         <span className="nav-icon">{item.icon}</span>
-                        {item.label}
+                        <span className="nav-label">{item.label}</span>
                     </button>
                 ))}
             </nav>
