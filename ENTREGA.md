@@ -33,10 +33,10 @@ docker compose up -d --build
 
 ### Banco de dados local
 
-O PostgreSQL sobe junto com o Docker Compose. Dentro da rede Docker ele fica disponível na porta `5432`, mas para conectar pelo host, como no pgAdmin, a porta configurada é `15432`.
+O PostgreSQL sobe junto com o Docker Compose e fica disponível na porta padrão `5432`, tanto dentro da rede Docker quanto para conexão pelo host, como no pgAdmin.
 
 - Host: `localhost`
-- Porta: `15432`
+- Porta: `5432`
 - Banco: `fintrack`
 - Usuário: `fintrack`
 - Senha: `fintrack123`
@@ -202,4 +202,4 @@ Adicionei responsividade na sidebar, que antes, ocupava toda a visualização em
 
 ## Conclusão
 
-Foi um desafio muito interessante, decidi focar na caça aos bugs para manter o projeto pronto para produção, sem quebras de funcionamento. No total encontrei 9 bugs e adicionei 6 features, focando ao máximo atender os requisitos principais. Quanto aos diferenciais, consegui abordar alguns deles, como paginação na listagem de transações, uso de variáveis de ambiente, documentação da api. Quanto ao entendimento das stacks e estrutura, não tive problemas, foi bem tranquilo. O maior desafio foi o tempo, dado que recebi num sábado a noite, porém tive alguns compromissos no fim de semana que não me permitiram iniciar no domingo, então só consegui iniciar na segunda e estou entregando terça pela manhã. Se tivesse mais tempo, adicionaria mais diferenciais, como o cache de consultas frequentes, testes unitários no front e back, e o deploy na railway. Deixo esses pontos como melhorias futuras, junto com implementação de novas features como mais filtros de transações, paginação na api, etc, agregando valor à solução.
+Foi um desafio muito interessante, decidi focar na caça aos bugs para manter o projeto pronto para produção, sem quebras de funcionamento. No total encontrei 9 bugs e adicionei 6 features, focando ao máximo atender os requisitos principais. Quanto aos diferenciais, consegui abordar alguns deles, como paginação na listagem de transações, uso de variáveis de ambiente, documentação da api. Quanto ao entendimento das stacks e estrutura, não tive problemas, foi bem tranquilo. O maior desafio foi o tempo, dado que recebi num sábado a noite, porém tive alguns compromissos no fim de semana que não me permitiram iniciar no domingo, então só consegui iniciar na segunda e estou entregando terça pela manhã. Se tivesse mais tempo, conseguiria adicionar mais diferenciais, como o cache de consultas frequentes, mais testes unitários no front e back, e o deploy na railway. Deixo esses pontos como melhorias futuras, junto com implementação de novas features, como mais opções de filtros de transações, paginação na api, etc, agregando valor à solução.
