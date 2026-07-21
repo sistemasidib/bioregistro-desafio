@@ -117,6 +117,21 @@ Ao excluir uma categoria usada por transações, o sistema deixava o banco barra
 
 Corrigi para o backend validar antes da exclusão. Quando há transações vinculadas, a API retorna uma mensagem clara e a tela mostra essa mensagem ao usuário.
 
+## Features Implementadas
+
+### 1. Endpoint de health check
+
+Adicionei o endpoint `GET /api/health`.
+
+Ele retorna:
+
+```json
+{
+  "status": "UP",
+  "version": "1.0.0"
+}
+```
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
