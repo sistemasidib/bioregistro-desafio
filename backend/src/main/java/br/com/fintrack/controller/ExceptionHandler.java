@@ -32,6 +32,14 @@ public class ExceptionHandler implements ExceptionMapper<Exception> {
                     .build();
         }
 
+        if (exception instanceof IllegalStateException) {
+            return Response.status(Response.Status.CONFLICT)
+                    .entity(Map.of(
+                            "erro", exception.getMessage(),
+                            "status", 409))
+                    .build();
+        }
+
         if (exception instanceof WebApplicationException webException) {
             int status = webException.getResponse().getStatus();
             return Response.status(status)

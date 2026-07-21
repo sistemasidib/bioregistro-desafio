@@ -111,6 +111,12 @@ Durante a validação do cadastro, percebi que a exclusão também retornava err
 
 O método de deletar não estava transacional. Adicionei `@Transactional` para permitir a remoção corretamente pelo Hibernate.
 
+### 8. Exclusão de categoria com transações vinculadas
+
+Ao excluir uma categoria usada por transações, o sistema deixava o banco barrar a operação e o frontend exibia uma mensagem genérica.
+
+Corrigi para o backend validar antes da exclusão. Quando há transações vinculadas, a API retorna uma mensagem clara e a tela mostra essa mensagem ao usuário.
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
@@ -119,4 +125,5 @@ O método de deletar não estava transacional. Adicionei `@Transactional` para p
 - Para a lista de últimas transações, criei uma função em `utils`, separando a regra de ordenação do JSX do dashboard. Isso deixa a tela mais simples e mantém a organização.
 - Mantive o padrão do banco já existente para os IDs (`BIGSERIAL`) e ajustei o mapeamento das entidades para usar `GenerationType.IDENTITY`.
 - Mantive o tratamento global de erros, mas passei a registrar erros internos no log e a respeitar status HTTP já gerados pela própria aplicação, para facilitar.
+- Bloqueei a exclusão de categorias com transações vinculadas no backend, preservando o histórico financeiro.
 - Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.

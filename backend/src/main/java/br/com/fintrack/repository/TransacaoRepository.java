@@ -18,6 +18,10 @@ public class TransacaoRepository implements PanacheRepository<Transacao> {
         return list("categoria.id", categoriaId);
     }
 
+    public long countByCategoria(Long categoriaId) {
+        return count("categoria.id", categoriaId);
+    }
+
     public List<Transacao> findByTipo(TipoTransacao tipo) {
         return list("tipo", tipo);
     }
