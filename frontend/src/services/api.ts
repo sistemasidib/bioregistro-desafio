@@ -1,7 +1,8 @@
 import axios, { AxiosResponse } from 'axios';
 import { TransacaoDTO, CategoriaDTO, ResumoFinanceiroDTO } from '../types';
+import { getApiBaseUrl } from '../config/api';
 
-const API_BASE_URL = '/api';
+const API_BASE_URL = getApiBaseUrl();
 
 const ROUTES = {
     transacoes: '/transacoes',

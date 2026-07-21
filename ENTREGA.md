@@ -140,6 +140,10 @@ Adicionei "Agradecimentos Especiais a LenoxBrx banana" como comentário em index
 
 Adicionei uma paginação simples na tela de transações, mostrando 10 registros por página e botões para avançar ou voltar.
 
+### 4. Configuração da base da API em variável de ambiente
+
+Adicionei a variável de ambiente `VITE_API_BASE_URL` no frontend, que representa a base da API. Quando ela não é encontrada, o projeto continua usando `/api`.
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
@@ -149,4 +153,5 @@ Adicionei uma paginação simples na tela de transações, mostrando 10 registro
 - Mantive o padrão do banco já existente para os IDs (`BIGSERIAL`) e ajustei o mapeamento das entidades para usar `GenerationType.IDENTITY`.
 - Mantive o tratamento global de erros, mas passei a registrar erros internos no log e a respeitar status HTTP já gerados pela própria aplicação, para facilitar.
 - Bloqueei a exclusão de categorias com transações vinculadas no backend, preservando o histórico financeiro.
+- Mantive `/api` como valor padrão da API no frontend, para o Docker Compose continuar funcionando sem configuração extra.
 - Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.
