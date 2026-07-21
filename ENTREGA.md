@@ -117,6 +117,10 @@ Ao excluir uma categoria usada por transações, o sistema deixava o banco barra
 
 Corrigi para o backend validar antes da exclusão. Quando há transações vinculadas, a API retorna uma mensagem clara e a tela mostra essa mensagem ao usuário.
 
+### 9. Dashboard não exibia erro ao falhar a consulta
+
+Quando não conseguiam completar as consultas, as telas de transações e categorias exibiam um toast de erro, mas na mesma situação o dashboard apenas ficava sem dados. Adicionei um toast com a mensagem `erro ao carregador dados do dashboard`, dando consistências as telas.
+
 ## Features Implementadas
 
 ### 1. Endpoint de health check

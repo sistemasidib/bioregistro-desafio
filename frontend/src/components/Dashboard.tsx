@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { FiArrowUpCircle, FiArrowDownCircle, FiActivity } from 'react-icons/fi'
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts'
+import { toast } from 'react-toastify'
 import { obterResumoFinanceiro, listarTransacoes } from '../services/api'
 import { ResumoFinanceiroDTO, TransacaoDTO } from '../types'
 import { formatarData, obterUltimasTransacoes } from '../utils/transacoes'
@@ -38,6 +39,7 @@ function Dashboard() {
             setTransacoes(transacoesRes.data)
         } catch (error) {
             console.error('Erro ao carregar dados do dashboard:', error)
+            toast.error('erro ao carregador dados do dashboard')
         } finally {
             setLoading(false)
         }
