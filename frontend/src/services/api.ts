@@ -9,6 +9,12 @@ const ROUTES = {
     categorias: '/categorias',
 } as const;
 
+interface TransacaoFiltros {
+    dataInicio?: string;
+    dataFim?: string;
+    categoriaId?: number;
+}
+
 const api = axios.create({
     baseURL: API_BASE_URL,
     headers: {
@@ -44,6 +50,17 @@ export const listarTransacoesPorPeriodo = (dataInicio: string, dataFim: string):
 
 export const listarTransacoesPorCategoria = (categoriaId: number): Promise<AxiosResponse<TransacaoDTO[]>> => {
     return api.get(`${ROUTES.transacoes}/categoria/${categoriaId}`);
+};
+
+export const listarTransacoesComFiltros = (filtros: TransacaoFiltros): Promise<AxiosResponse<TransacaoDTO[]>> => {
+    const params = new URLSearchParams();
+
+    if (filtros.dataInicio) params.set('dataInicio', filtros.dataInicio);
+    if (filtros.dataFim) params.set('dataFim', filtros.dataFim);
+    if (filtros.categoriaId) params.set('categoriaId', filtros.categoriaId.toString());
+
+    const query = params.toString();
+    return api.get(`${ROUTES.transacoes}/filtro${query ? `?${query}` : ''}`);
 };
 
 export const obterResumoFinanceiro = (): Promise<AxiosResponse<ResumoFinanceiroDTO>> => {

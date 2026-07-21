@@ -6,6 +6,7 @@ import {
     criarTransacao,
     atualizarTransacao,
     deletarTransacao,
+    listarTransacoesComFiltros,
     listarCategorias
 } from '../services/api'
 import { TransacaoDTO, CategoriaDTO, TransacaoFormData, TipoTransacao } from '../types'
@@ -32,6 +33,7 @@ function TransacaoList() {
     const [filtroDataInicio, setFiltroDataInicio] = useState<string>('')
     const [filtroDataFim, setFiltroDataFim] = useState<string>('')
     const [paginaAtual, setPaginaAtual] = useState<number>(1)
+    const [filtrando, setFiltrando] = useState<boolean>(false)
 
     const [form, setForm] = useState<TransacaoFormData>(FORM_INITIAL_STATE)
 
@@ -57,6 +59,29 @@ function TransacaoList() {
             toast.error('Erro ao carregar transações')
         } finally {
             setLoading(false)
+        }
+    }
+
+    const aplicarFiltros = async (): Promise<void> => {
+        if ((filtroDataInicio && !filtroDataFim) || (!filtroDataInicio && filtroDataFim)) {
+            toast.error('Informe data início e data fim para filtrar por período')
+            return
+        }
+
+        try {
+            setFiltrando(true)
+            const response = await listarTransacoesComFiltros({
+                dataInicio: filtroDataInicio || undefined,
+                dataFim: filtroDataFim || undefined,
+                categoriaId: filtroCategoria ? parseInt(filtroCategoria) : undefined
+            })
+            setTransacoes(response.data)
+            setPaginaAtual(1)
+        } catch (error) {
+            console.error('Erro ao filtrar transações:', error)
+            toast.error('Erro ao filtrar transações')
+        } finally {
+            setFiltrando(false)
         }
     }
 
@@ -127,19 +152,24 @@ function TransacaoList() {
         }).format(valor || 0)
     }
 
-    const transacoesFiltradas: TransacaoDTO[] = transacoes.filter(t => {
-        if (filtroCategoria && t.categoriaId?.toString() !== filtroCategoria) return false
-        if (filtroDataInicio && t.data < filtroDataInicio) return false
-        if (filtroDataFim && t.data > filtroDataFim) return false
-        return true
-    })
+    const paginacao = paginar(transacoes, paginaAtual, ITENS_POR_PAGINA)
 
-    const paginacao = paginar(transacoesFiltradas, paginaAtual, ITENS_POR_PAGINA)
-
-    const limparFiltros = (): void => {
+    const limparFiltros = async (): Promise<void> => {
         setFiltroCategoria('')
         setFiltroDataInicio('')
         setFiltroDataFim('')
+        setPaginaAtual(1)
+
+        try {
+            setFiltrando(true)
+            const response = await listarTransacoes()
+            setTransacoes(response.data)
+        } catch (error) {
+            console.error('Erro ao limpar filtros:', error)
+            toast.error('Erro ao limpar filtros')
+        } finally {
+            setFiltrando(false)
+        }
     }
 
     if (loading) {
@@ -196,6 +226,14 @@ function TransacaoList() {
                         onChange={(e) => setFiltroDataFim(e.target.value)}
                     />
                 </div>
+                <button
+                    className="btn btn-primary btn-sm"
+                    onClick={aplicarFiltros}
+                    disabled={filtrando}
+                    style={{ marginBottom: '2px' }}
+                >
+                    {filtrando ? 'Filtrando...' : 'Filtrar'}
+                </button>
                 {(filtroCategoria || filtroDataInicio || filtroDataFim) && (
                     <button className="btn btn-secondary btn-sm" onClick={limparFiltros} style={{ marginBottom: '2px' }}>
                         <FiX /> Limpar
@@ -204,7 +242,7 @@ function TransacaoList() {
             </div>
 
             {/* Table */}
-            {transacoesFiltradas.length > 0 ? (
+            {transacoes.length > 0 ? (
                 <div className="table-container">
                     <table className="table">
                         <thead>

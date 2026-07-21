@@ -112,6 +112,33 @@ public class TransacaoService {
                 .collect(Collectors.toList());
     }
 
+    public List<TransacaoDTO> listarComFiltros(LocalDate dataInicio, LocalDate dataFim, Long categoriaId) {
+        boolean temDataInicio = dataInicio != null;
+        boolean temDataFim = dataFim != null;
+        boolean temPeriodo = temDataInicio && temDataFim;
+
+        if (temDataInicio != temDataFim) {
+            throw new IllegalArgumentException("Data início e data fim devem ser informadas juntas");
+        }
+
+        if (temPeriodo && categoriaId != null) {
+            return transacaoRepository.findByPeriodoAndCategoria(dataInicio, dataFim, categoriaId)
+                    .stream()
+                    .map(this::toDTO)
+                    .collect(Collectors.toList());
+        }
+
+        if (temPeriodo) {
+            return listarPorPeriodo(dataInicio, dataFim);
+        }
+
+        if (categoriaId != null) {
+            return listarPorCategoria(categoriaId);
+        }
+
+        return listarTodas();
+    }
+
     public ResumoFinanceiroDTO calcularResumo() {
         List<Transacao> todas = transacaoRepository.listAll();
 

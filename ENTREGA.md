@@ -121,9 +121,7 @@ Corrigi para o backend validar antes da exclusão. Quando há transações vincu
 
 ### 1. Endpoint de health check
 
-Adicionei o endpoint `GET /api/health`.
-
-Ele retorna:
+Adicionei o endpoint `GET /api/health`, que retorna:
 
 ```json
 {
@@ -144,6 +142,10 @@ Adicionei uma paginação simples na tela de transações, mostrando 10 registro
 
 Adicionei a variável de ambiente `VITE_API_BASE_URL` no frontend, que representa a base da API. Quando ela não é encontrada, o projeto continua usando `/api`.
 
+### 5. Filtro integrado de transações
+
+Integrei os filtros da tela de transações com o backend. Agora, a busca por período e categoria chama a API em vez de buscar todos os dados e filtrar apenas no frontend.
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
@@ -154,4 +156,5 @@ Adicionei a variável de ambiente `VITE_API_BASE_URL` no frontend, que represent
 - Mantive o tratamento global de erros, mas passei a registrar erros internos no log e a respeitar status HTTP já gerados pela própria aplicação, para facilitar.
 - Bloqueei a exclusão de categorias com transações vinculadas no backend, preservando o histórico financeiro.
 - Mantive `/api` como valor padrão da API no frontend, para o Docker Compose continuar funcionando sem configuração extra.
+- Centralizei o filtro combinado de transações no backend, para manter a regra consistente para qualquer cliente da API.
 - Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.
