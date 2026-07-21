@@ -146,6 +146,10 @@ Adicionei a variável de ambiente `VITE_API_BASE_URL` no frontend, que represent
 
 Integrei os filtros da tela de transações com o backend. Agora, a busca por período e categoria chama a API em vez de buscar todos os dados e filtrar apenas no frontend.
 
+### 6. Responsividade geral
+
+Adicionei responsividade na sidebar, que antes, ocupava toda a visualização em dispositivos menores. Agora, em telas menores, se ajusta para uma grade de 3 colunas superiores, mantendo um layout amigável em todas as telas. 
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.
