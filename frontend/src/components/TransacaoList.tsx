@@ -9,7 +9,10 @@ import {
     listarCategorias
 } from '../services/api'
 import { TransacaoDTO, CategoriaDTO, TransacaoFormData, TipoTransacao } from '../types'
+import { paginar } from '../utils/paginacao'
 import { formatarData } from '../utils/transacoes'
+
+const ITENS_POR_PAGINA = 10
 
 const FORM_INITIAL_STATE: TransacaoFormData = {
     descricao: '',
@@ -28,12 +31,17 @@ function TransacaoList() {
     const [filtroCategoria, setFiltroCategoria] = useState<string>('')
     const [filtroDataInicio, setFiltroDataInicio] = useState<string>('')
     const [filtroDataFim, setFiltroDataFim] = useState<string>('')
+    const [paginaAtual, setPaginaAtual] = useState<number>(1)
 
     const [form, setForm] = useState<TransacaoFormData>(FORM_INITIAL_STATE)
 
     useEffect(() => {
         carregarDados()
     }, [])
+
+    useEffect(() => {
+        setPaginaAtual(1)
+    }, [filtroCategoria, filtroDataInicio, filtroDataFim])
 
     const carregarDados = async (): Promise<void> => {
         try {
@@ -69,8 +77,7 @@ function TransacaoList() {
                 toast.success('Transação atualizada!')
             } else {
                 const response = await criarTransacao(dados)
-                transacoes.push(response.data)
-                setTransacoes(transacoes)
+                setTransacoes([...transacoes, response.data])
             }
 
             fecharModal()
@@ -126,6 +133,8 @@ function TransacaoList() {
         if (filtroDataFim && t.data > filtroDataFim) return false
         return true
     })
+
+    const paginacao = paginar(transacoesFiltradas, paginaAtual, ITENS_POR_PAGINA)
 
     const limparFiltros = (): void => {
         setFiltroCategoria('')
@@ -209,7 +218,7 @@ function TransacaoList() {
                             </tr>
                         </thead>
                         <tbody>
-                            {transacoesFiltradas.map((t) => (
+                            {paginacao.itens.map((t) => (
                                 <tr key={t.id}>
                                     <td>{t.descricao}</td>
                                     <td style={{ fontWeight: 600 }}>
@@ -240,6 +249,31 @@ function TransacaoList() {
                             ))}
                         </tbody>
                     </table>
+                    {paginacao.totalPaginas > 1 && (
+                        <div className="pagination">
+                            <span>
+                                Página {paginacao.paginaAtual} de {paginacao.totalPaginas}
+                            </span>
+                            <div className="pagination-actions">
+                                <button
+                                    className="btn btn-secondary btn-sm"
+                                    type="button"
+                                    disabled={paginacao.paginaAtual === 1}
+                                    onClick={() => setPaginaAtual(paginacao.paginaAtual - 1)}
+                                >
+                                    Anterior
+                                </button>
+                                <button
+                                    className="btn btn-secondary btn-sm"
+                                    type="button"
+                                    disabled={paginacao.paginaAtual === paginacao.totalPaginas}
+                                    onClick={() => setPaginaAtual(paginacao.paginaAtual + 1)}
+                                >
+                                    Próxima
+                                </button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             ) : (
                 <div className="empty-state">

@@ -132,6 +132,14 @@ Ele retorna:
 }
 ```
 
+### 2. Agradecimentos
+
+Adicionei "Agradecimentos Especiais a LenoxBrx banana" como comentário em index.html.
+
+### 3. Paginação na listagem de transações
+
+Adicionei uma paginação simples na tela de transações, mostrando 10 registros por página e botões para avançar ou voltar.
+
 ## Decisões Técnicas
 
 - Mantive o backend como fonte principal do contrato da API.

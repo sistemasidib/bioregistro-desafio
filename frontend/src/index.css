@@ -506,6 +506,27 @@ select.form-control {
   min-width: 180px;
 }
 
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pagination-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* Animation */
 @keyframes fadeIn {
   from { opacity: 0; }
@@ -600,6 +621,11 @@ select.form-control {
   }
   
   .filters-bar {
+    flex-direction: column;
+  }
+
+  .pagination {
+    align-items: flex-start;
     flex-direction: column;
   }
   
