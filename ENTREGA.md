@@ -9,15 +9,48 @@ Documentação de entrega do Desafio Técnico - FinTrack.
 ### Subir o projeto
 
 ```bash
+docker-compose up --build
+```
+
+Também é possível usar a versão mais nova do comando:
+
+```bash
+docker compose up --build
+```
+
+Para rodar em segundo plano:
+
+```bash
 docker compose up -d --build
 ```
 
-### Acessar
+### Acessos
 
 - Frontend: `http://localhost:3000`
 - Backend API: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/q/swagger-ui`
+- Health check: `http://localhost:8080/api/health`
 
+### Banco de dados local
+
+O PostgreSQL sobe junto com o Docker Compose. Dentro da rede Docker ele fica disponível na porta `5432`, mas para conectar pelo host, como no pgAdmin, a porta configurada é `15432`.
+
+- Host: `localhost`
+- Porta: `15432`
+- Banco: `fintrack`
+- Usuário: `fintrack`
+- Senha: `fintrack123`
+
+## Estrutura Básica do Projeto
+
+```text
+.
+├── backend/       API em Quarkus com Java e Hibernate Panache
+├── frontend/      Aplicação React servida por Nginx no Docker
+├── init.sql       Script inicial do banco com estrutura e dados
+├── docker-compose.yml
+└── ENTREGA.md     Documentação da solução entregue
+```
 
 ## Bugs Identificados
 
@@ -166,3 +199,7 @@ Adicionei responsividade na sidebar, que antes, ocupava toda a visualização em
 - Mantive `/api` como valor padrão da API no frontend, para o Docker Compose continuar funcionando sem configuração extra.
 - Centralizei o filtro combinado de transações no backend, para manter a regra consistente para qualquer cliente da API.
 - Evitei mudanças grandes antes de corrigir os bugs principais, para não adicionar complexidade desnecessária no projeto.
+
+## Conclusão
+
+Foi um desafio muito interessante, decidi focar na caça aos bugs para manter o projeto pronto para produção, sem quebras de funcionamento. No total encontrei 9 bugs e adicionei 6 features, focando ao máximo atender os requisitos principais. Quanto aos diferenciais, consegui abordar alguns deles, como paginação na listagem de transações, uso de variáveis de ambiente, documentação da api. Quanto ao entendimento das stacks e estrutura, não tive problemas, foi bem tranquilo. O maior desafio foi o tempo, dado que recebi num sábado a noite, porém tive alguns compromissos no fim de semana que não me permitiram iniciar no domingo, então só consegui iniciar na segunda e estou entregando terça pela manhã. Se tivesse mais tempo, adicionaria mais diferenciais, como o cache de consultas frequentes, testes unitários no front e back, e o deploy na railway. Deixo esses pontos como melhorias futuras, junto com implementação de novas features como mais filtros de transações, paginação na api, etc, agregando valor à solução.
